@@ -1,15 +1,11 @@
 class Solution:
     def twoSum(self, nums: List[int], target: int) -> List[int]:
         seen = {}
-        if len(nums) == 1:
-            return target
              
-        for index,value in enumerate(nums):
-            if index == 0:
-                seen[value] = index
-                continue
+        for i in range(len(nums)):
+            value = nums[i]
             temp = target - value
             if temp in seen:
-                return(index,seen[temp])
+                return(i,seen[temp])
             else:
-                seen[value] = index 
+                seen[value] = i 
